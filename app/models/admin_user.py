@@ -24,7 +24,7 @@ class AdminUser(IdMixin, TimestampMixin, Base):
     password_hash: Mapped[str] = mapped_column(String(255))
     # Friendly name shown in the admin interface.
     display_name: Mapped[str] = mapped_column(String(100))
-    # superadmin or viewer; no silent privilege default.
+    # superadmin, editor, or viewer; no silent privilege default.
     role: Mapped[str] = mapped_column(String(20))
 
     # --- Account state ---
@@ -42,7 +42,7 @@ class AdminUser(IdMixin, TimestampMixin, Base):
     # --- Validation rules ---
     __table_args__ = (
         CheckConstraint(
-            "role IN ('superadmin', 'viewer')",
+            "role IN ('superadmin', 'editor', 'viewer')",
             name="role_valid",
         ),
         CheckConstraint(
