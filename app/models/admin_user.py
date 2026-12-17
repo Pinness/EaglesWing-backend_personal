@@ -22,7 +22,7 @@ class AdminUser(IdMixin, TimestampMixin, Base):
     email: Mapped[str] = mapped_column(String(255), unique=True)
     # Hash only; the hashing library is chosen when auth is built.
     password_hash: Mapped[str] = mapped_column(String(255))
-    # Friendly name shown in the admin interface.
+    # Friendly name shown in the admin interface; cannot be empty.
     display_name: Mapped[str] = mapped_column(String(100))
     # superadmin, editor, or viewer; no silent privilege default.
     role: Mapped[str] = mapped_column(String(20))
@@ -48,5 +48,9 @@ class AdminUser(IdMixin, TimestampMixin, Base):
         CheckConstraint(
             "email = lower(email)",
             name="email_lowercase",
+        ),
+        CheckConstraint(
+            "length(trim(display_name)) > 0",
+            name="display_name_not_empty",
         ),
     )
