@@ -9,7 +9,7 @@ This repository currently contains the backend foundation:
 - A FastAPI application with a health check endpoint.
 - Environment-based database configuration.
 - A SQLAlchemy declarative base with reusable ID and timestamp mixins.
-- Initial `media` and `site_settings` models.
+- Initial `media`, `site_settings`, and `admin_users` models.
 - An Alembic baseline migration.
 
 The API endpoints for donations, volunteers, contact messages, stories, programs, administration, payments and file uploads are not built yet.
@@ -46,6 +46,7 @@ Dependencies are pinned in `requirements.txt`.
 │   │   ├── base.py
 │   │   └── session.py
 │   ├── models/
+│   │   ├── admin_user.py
 │   │   ├── media.py
 │   │   └── site_settings.py
 │   ├── schemas/
@@ -119,6 +120,16 @@ The API will be available at `http://127.0.0.1:8000`.
 |---|---|---|
 | `DATABASE_URL` | Yes | PostgreSQL connection URL used by SQLAlchemy and Alembic. |
 | `APP_ENV` | No | Environment label such as `development` or `production`. Defaults to `development`. |
+
+## Admin roles
+
+Admin accounts use one of three roles:
+
+- `superadmin` — full access, including admin users and site settings.
+- `editor` — content and submission management.
+- `viewer` — read-only access.
+
+The database rejects any other role value. Authentication and role-based API enforcement are not built yet.
 
 ## API documentation
 
